@@ -3,7 +3,9 @@
  * @file
  * "Projects" view — a thumbnail grid (3 across). Minimal, platform-agnostic
  * markup; `projects` (title/url/image) and `structured_data` (an ItemList →
- * CreativeWork JSON-LD block) are built in project.theme.inc.
+ * CreativeWork JSON-LD block) are built in the dq_project module
+ * (ProjectHooks). Type/spacing use ONLY the preset contract utilities
+ * (text-meta, gap-flow) so preset scale reaches this markup.
  *
  * @ingroup themeable
  */
@@ -11,7 +13,7 @@
 <h1 class="sr-only">{{ title|default('Projects'|t) }}</h1>
 
 {% if projects %}
-  <ul class="grid grid-cols-2 gap-6 sm:grid-cols-3">
+  <ul class="grid grid-cols-2 gap-flow sm:grid-cols-3">
     {% for p in projects %}
       <li>
         <a href="{{ p.url }}" class="group block">
@@ -21,7 +23,7 @@
           {% else %}
             <span class="block aspect-square w-full rounded bg-rule" aria-hidden="true"></span>
           {% endif %}
-          <span class="mt-2 block text-sm text-muted transition-colors group-hover:text-ink">{{ p.title }}</span>
+          <span class="mt-2 block text-meta text-muted transition-colors group-hover:text-ink">{{ p.title }}</span>
         </a>
       </li>
     {% endfor %}
