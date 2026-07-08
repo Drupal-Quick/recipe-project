@@ -6,6 +6,12 @@ description: >
   view, and theme assets.
 type: Content
 
+# Self-contained on Drupal 11.4: core's Standard recipe stopped shipping
+# content types there, so the node `body` field storage this recipe's Project
+# type reuses no longer pre-exists. The storage config ships in this recipe's
+# config/ (identical to core's copy — a validated no-op wherever another
+# recipe created it first).
+
 install:
   - link
   - image
